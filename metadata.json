@@ -1,0 +1,6 @@
+{
+  "name": "Довгі Нарди (Long Backgammon)",
+  "description": "Класичні довгі нарди для мобільних пристроїв iOS та Android: гра проти розумного ШІ або удвох на одному екрані, реалістичні правила, кидки кубиків та автентична дошка.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

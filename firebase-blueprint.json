@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with nickname and ELO rating",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "nickname": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string" },
+        "rating": { "type": "number" },
+        "rank": { "type": "string" },
+        "wins": { "type": "number" },
+        "losses": { "type": "number" },
+        "marsWins": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nickname", "rating", "wins", "losses"]
+    },
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "Online multiplayer backgammon match room",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 10 },
+        "hostId": { "type": "string" },
+        "guestId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "guestName": { "type": "string" },
+        "status": { "type": "string", "enum": ["waiting", "playing", "finished", "abandoned"] },
+        "board": { "type": "array" },
+        "turn": { "type": "string", "enum": ["white", "black"] },
+        "dice": { "type": "array" },
+        "remainingDice": { "type": "array" },
+        "offCount": { "type": "object" },
+        "phase": { "type": "string" },
+        "winner": { "type": "string" },
+        "winType": { "type": "string" },
+        "isRanked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "hostId", "status", "turn", "phase"]
+    },
+    "GameInvite": {
+      "title": "GameInvite",
+      "description": "Direct match challenge to a friend",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "toUid": { "type": "string" },
+        "fromName": { "type": "string" },
+        "toName": { "type": "string" },
+        "gameId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "gameId", "status"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Direct message between friends",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User account profiles and ELO scores"
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/GameRoom" },
+      "description": "Live backgammon matches"
+    },
+    "/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/GameInvite" },
+      "description": "Real-time match challenges"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Direct chat messages between friends"
+    }
+  }
+}

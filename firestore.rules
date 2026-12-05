@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection test document
+    match /test/connection {
+      allow read: if true;
+    }
+
+    // Users collection: user profiles, ratings, friends list
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Games collection: multiplayer online rooms and real-time state
+    match /games/{gameId} {
+      allow read, write: if true;
+    }
+
+    // Game Invites collection: direct friend match invitations
+    match /invites/{inviteId} {
+      allow read, write: if true;
+    }
+
+    // Chats and direct messages between friends
+    match /chats/{chatId}/messages/{messageId} {
+      allow read, write: if true;
+    }
+  }
+}
